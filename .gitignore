@@ -1,0 +1,17 @@
+joblist*/
+__pycache__/
+*.root
+*.rtraw
+*.dst
+*.mdst
+*.hbook
+fpda_pid*
+*.gen
+*out
+*err
+*.log
+*.pyc
+*.pdf
+*.png
+*.txt
+

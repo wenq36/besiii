@@ -1,0 +1,278 @@
+\documentclass[landscape]{article}
+\usepackage{/besfs10/groups/nphy/users/lizhj37/topoana/share/geometry}
+\usepackage[colorlinks,linkcolor=blue]{hyperref}
+\usepackage{longtable}
+\usepackage{/besfs10/groups/nphy/users/lizhj37/topoana/share/makecell}
+\usepackage{color}
+\usepackage{amssymb} % The package is used for the \dashrightarrow
+\newcommand{\tablecaption}[1]{\caption{#1} \\}
+\usepackage{caption}
+\captionsetup{font=normalsize}
+\newcommand{\tableheader}[1]
+{
+  \hline
+  #1
+  \hline
+  \endfirsthead
+
+  \hline
+  #1
+  \hline
+  \endhead
+
+  \endfoot
+
+  \endlastfoot
+}
+% The following command \tableheaderP is developed as a substitute for \tableheader, in cases that hlines are needed at the bottom of the pages (except for the last one) of the tables when \EOL is defined and used as \\ with no \hline followed. In the command \tableheaderP, P is the initial of PRIME.
+\newcommand{\tableheaderP}[1]
+{
+  \hline
+  #1
+  \hline
+  \endfirsthead
+
+  \hline
+  #1
+  \hline
+  \endhead
+
+  \hline % This is the only difference between \tableheader and \tableheaderP.
+  \endfoot
+
+  \endlastfoot
+}
+\setcellgapes[t]{2pt}
+\makegapedcells
+\newcounter{rownumbers}
+\newcommand\rn{\stepcounter{rownumbers}\arabic{rownumbers}}
+% \newcommand{\EOL}{\\ \hline} % Use this definition to retain hlines in the body part.
+\newcommand{\EOL}{\\} % Use this definition to remove hlines in the body part.
+% The following command \EOLP is developed as a supplementary to \EOL, in cases that hlines are needed in some tables (nLineMean>2, the average number of lines occupied by one decay object is larger than two) when \EOL is only defined as \\ with no \hline followed for other tables. In the command \EOLP, P is the initial of PRIME.
+\newcommand{\EOLP}{\\ \hline} % Use this definition to retain hlines in the body part.
+% \newcommand{\EOLP}{\\} % Use this definition to remove hlines in the body part.
+\newcommand{\topoTags}[1]{#1} % Use this definition to retain topology tags.
+% \newcommand{\topoTags}[1]{} % Use this definition to remove topology tags.
+\begin{document}
+\title{Topology Analysis \footnote{\small{Xingyu Zhou, Liaoning Normal University, zhouxy@lnnu.edu.cn}} \footnote{\small{This package is implemented referring to a program called {\sc Topo}, which is first developed by Prof. Shuxian Du from Zhengzhou University and later extended and maintained by Prof. Gang Li from Institute of High Energy Physics, Chinese Academy of Sciences. The {\sc Topo} program has been widely used by colleagues in BESIII collaboration. Several years ago, when I was a Ph.D. student working on the BESIII experiment, I learned the idea of topology analysis and a lot of programming techniques from the {\sc Topo} program. So, I really appreciate the original works of Prof. Du and Prof. Li very much. To meet my own needs and to practice developing analysis tools with C++, ROOT, and LaTeX, I wrote the package from scratch. At that time, the package functioned well but was relatively simple. At the end of 2017, when I just started my post-doctoral research at Beihang University, my co-supervisor Prof. Chengping Shen reminded me that it could be a useful tool for the Belle II experiment as well. So, I revised and extended it, making it more well-rounded and suitable for the Belle II experiment. Now, it also applies to many other similar high energy physics experiments. Here, I would like to thank Prof. Du and Prof. Li for their original works, and Prof. Shen for his suggestion, guidance, support, and encouragement.}} \footnote{\small{Besides, I would like to thank all of the people who have helped me in the development of the program. I am particularly grateful to Prof. Xingtao Huang for his comments on the principles and styles of the program, to Remco de Boer for his suggestions on the tex output and the use of GitHub, and to Xi Chen for his discussions on the core algorithms. I am especially indebted to Prof. Xiqing Hao, Longke Li, Xiaoping Qin, Ilya Komarov, Yubo Li, Guanda Gong, Suxian Li, Junhao Yin, Prof. Xiaolong Wang, Yeqi Chen, Hannah Wakeling, Hongrong Qi, Hui Li, Ning Cao, Sanjeeda Bharati Das, Kazuki Kojima, Tingting Han, Fang Yan, Lin Wang, Meiru An, and Noreen Rauls for their advice in extending and perfecting the program. Also, I thank Xi'an Xiong, Runqiu Ma, Wencheng Yan, Sen Jia, Lu Cao, Dong Liu, Hongpeng Wang, Jiawei Zhang, Jiajun Liu, Maoqiang Jing, Yi Zhang, Wei Shan, and Yadi Wang for their efforts in helping me test the program.}} \footnote{\small{The paper on the tool has been published by {\it Computer Physics Communications}. You can find this paper and the preprint corresponding to it in the links \href{https://doi.org/10.1016/j.cpc.2020.107540}{Comput. Phys. Commun. 258 (2021) 107540} and \href{https://arxiv.org/abs/2001.04016}{arXiv:2001.04016}, respectively. If the tool really helps your researches, we would appreciate it very much if you could cite the paper in your publications.}} \\ \vspace{1cm} \Large{(v2.12.3)}}
+\maketitle
+
+\clearpage
+
+\newgeometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+\listoftables
+
+\newgeometry{left=0.0cm,right=0.0cm,top=2.5cm,bottom=2.5cm}
+
+\clearpage
+
+\small
+\centering
+\setcounter{rownumbers}{0}
+\begin{longtable}{cllcccccc}
+\tablecaption{Decay trees and their respective final states.}
+\tableheaderP{rowNo & \thead{decay tree} & \thead{decay final state} & \topoTags{iDcyTr & }nEtr & nCcEtr & nAllEtr & nCEtr \\}
+
+% \rn = 1
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{0} \pi^{+} K^{-} ,
+\bar{D}^{0} \rightarrow e^{-} \bar{\nu}_{e} K^{+} 
+$ } & $
+e^{-} \bar{\nu}_{e} \pi^{0} \pi^{+} K^{+} K^{-} 
+$ & \topoTags{5 & }2363149 & 2334169 & 4697318 & 4697318 \EOL
+
+% \rn = 2
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{+} \pi^{-} \pi^{-} K^{+} 
+$ } & $
+e^{+} \nu_{e} \pi^{+} \pi^{-} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{11 & }1337485 & 1362842 & 2700327 & 7397645 \EOL
+
+% \rn = 3
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{+} K^{-} ,
+\bar{D}^{0} \rightarrow e^{-} \bar{\nu}_{e} K^{+} 
+$ } & $
+e^{-} \bar{\nu}_{e} \pi^{+} K^{+} K^{-} 
+$ & \topoTags{0 & }1205661 & 1196324 & 2401985 & 9799630 \EOL
+
+% \rn = 4
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \mu^{+} \nu_{\mu} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{0} \pi^{-} K^{+} 
+$ } & $
+\mu^{+} \nu_{\mu} \pi^{0} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{6 & }51080 & 53333 & 104413 & 9904043 \EOL
+
+% \rn = 5
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{+} \pi^{+} \pi^{-} K^{-} ,
+\bar{D}^{0} \rightarrow \mu^{-} \bar{\nu}_{\mu} K^{+} 
+$ } & $
+\mu^{-} \bar{\nu}_{\mu} \pi^{+} \pi^{+} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{15 & }32536 & 28858 & 61394 & 9965437 \EOL
+
+% \rn = 6
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{+} K^{-} ,
+\bar{D}^{0} \rightarrow \mu^{-} \bar{\nu}_{\mu} K^{+} 
+$ } & $
+\mu^{-} \bar{\nu}_{\mu} \pi^{+} K^{+} K^{-} 
+$ & \topoTags{1 & }24549 & 24455 & 49004 & 10014441 \EOL
+
+% \rn = 7
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow K^{+} K^{*-} ,
+K^{*-} \rightarrow \pi^{-} \bar{K}^{0} ,
+$ \\ $
+\bar{K}^{0} \rightarrow K_{S}^{0} ,
+K_{S}^{0} \rightarrow \pi^{+} \pi^{-} 
+$ } & $
+e^{+} \nu_{e} \pi^{+} \pi^{-} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{13 & }14131 & 14484 & 28615 & 10043056 \EOL
+
+% \rn = 8
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{-} K_{S}^{0} K^{+} ,
+K_{S}^{0} \rightarrow \pi^{+} \pi^{-} 
+$ } & $
+e^{+} \nu_{e} \pi^{+} \pi^{-} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{18 & }9771 & 10066 & 19837 & 10062893 \EOL
+
+% \rn = 9
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{+} \pi^{-} \pi^{-} K^{+} ,
+\pi^{-} \rightarrow \mu^{-} \bar{\nu}_{\mu} 
+$ } & $
+e^{+} \nu_{e} \mu^{-} \bar{\nu}_{\mu} \pi^{+} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{14 & }9576 & 9577 & 19153 & 10082046 \EOL
+
+% \rn = 10
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{+} K_{S}^{0} K^{-} ,
+K_{S}^{0} \rightarrow \pi^{+} \pi^{-} 
+$ } & $
+e^{+} \nu_{e} \pi^{+} \pi^{+} \pi^{-} K^{-} K^{-} 
+$ & \topoTags{17 & }8573 & 9035 & 17608 & 10099654 \EOL
+
+% \rn = 11
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{0} \pi^{-} K^{+} ,
+\pi^{-} \rightarrow \mu^{-} \bar{\nu}_{\mu} 
+$ } & $
+e^{+} \nu_{e} \mu^{-} \bar{\nu}_{\mu} \pi^{0} K^{+} K^{-} 
+$ & \topoTags{7 & }8733 & 8615 & 17348 & 10117002 \EOL
+
+% \rn = 12
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{0} \pi^{+} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{0} \pi^{-} K^{+} 
+$ } & $
+\pi^{0} \pi^{0} \pi^{+} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{9 & }14189 & --- & 14189 & 10131191 \EOL
+
+% \rn = 13
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{0} \pi^{-} K^{+} ,
+\bar{D}^{0} \rightarrow e^{-} \bar{\nu}_{e} K^{+} 
+$ } & $
+e^{-} \bar{\nu}_{e} \pi^{0} \pi^{-} K^{+} K^{+} 
+$ & \topoTags{25 & }5131 & 4868 & 9999 & 10141190 \EOL
+
+% \rn = 14
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{+} K^{-} 
+$ } & $
+e^{+} \nu_{e} \pi^{+} K^{-} K^{-} 
+$ & \topoTags{2 & }4453 & 4759 & 9212 & 10150402 \EOL
+
+% \rn = 15
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{+} \pi^{+} \pi^{-} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{0} \pi^{-} K^{+} 
+$ } & $
+\pi^{0} \pi^{+} \pi^{+} \pi^{-} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{33 & }4659 & 4431 & 9090 & 10159492 \EOL
+
+% \rn = 16
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{+} \pi^{+} \pi^{-} K^{-} 
+$ } & $
+e^{+} \nu_{e} \pi^{+} \pi^{+} \pi^{-} K^{-} K^{-} 
+$ & \topoTags{19 & }4096 & 4252 & 8348 & 10167840 \EOL
+
+% \rn = 17
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{+} \pi^{+} \pi^{-} K^{-} ,
+\bar{D}^{0} \rightarrow e^{-} \bar{\nu}_{e} K^{+} ,
+\pi^{-} \rightarrow \mu^{-} \bar{\nu}_{\mu} 
+$ } & $
+e^{-} \bar{\nu}_{e} \mu^{-} \bar{\nu}_{\mu} \pi^{+} \pi^{+} K^{+} K^{-} 
+$ & \topoTags{30 & }4202 & 3939 & 8141 & 10175981 \EOL
+
+% \rn = 18
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow e^{+} \nu_{e} K^{-} ,
+\bar{D}^{0} \rightarrow K^{-} K^{*+} ,
+K^{*+} \rightarrow \pi^{+} K^{0} ,
+$ \\ $
+K^{0} \rightarrow K_{S}^{0} ,
+K_{S}^{0} \rightarrow \pi^{+} \pi^{-} 
+$ } & $
+e^{+} \nu_{e} \pi^{+} \pi^{+} \pi^{-} K^{-} K^{-} 
+$ & \topoTags{20 & }3915 & 4108 & 8023 & 10184004 \EOL
+
+% \rn = 19
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{0} \pi^{+} K^{-} ,
+\bar{D}^{0} \rightarrow \pi^{-} K^{+} 
+$ } & $
+\pi^{0} \pi^{+} \pi^{-} K^{+} K^{-} 
+$ & \topoTags{23 & }3466 & 3003 & 6469 & 10190473 \EOL
+
+% \rn = 20
+\rn & \makecell[l]{ $ 
+\psi(3770) \rightarrow D^{0} \bar{D}^{0} ,
+D^{0} \rightarrow \pi^{0} \pi^{+} K^{-} ,
+\bar{D}^{0} \rightarrow e^{-} \bar{\nu}_{e} K^{*+} ,
+K^{*+} \rightarrow \pi^{0} K^{+} 
+$ } & $
+e^{-} \bar{\nu}_{e} \pi^{0} \pi^{0} \pi^{+} K^{+} K^{-} 
+$ & \topoTags{8 & }3199 & 3098 & 6297 & 10196770 \EOL
+
+rest & \makecell[l]{ $ 
+e^{+} e^{-} \rightarrow \rm{others \  (2276 \  in \  total)}
+$ } & $
+\rm{corresponding\ to\ others}
+$ & \topoTags{--- & }--- & --- & 37791 & 10234561 \\ \hline
+
+\end{longtable}
+\end{document}

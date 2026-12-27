@@ -1,0 +1,1 @@
+hadd -f init_10-11.root ../../D0D0/10-11/root/init_cut_*.root ../../D+D-/10-11/root/init_cut_*.root ../../nonDD/10-11/root/init_cut_*.root ../../RR1S/10-11/root/init_cut_*.root ../../RR2S/10-11/root/init_cut_*.root ../../qq/10-11/root/init_cut_*.root ../../ditau/10-11/root/init_cut_*.root 

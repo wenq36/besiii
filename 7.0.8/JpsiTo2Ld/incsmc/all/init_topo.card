@@ -1,0 +1,149 @@
+% Names of input root files
+{
+ all_incs.root
+}
+
+% TTree name
+{
+ Events
+}
+
+% Cut to select entries
+{
+Tag_Chisq_v1<100&&Tag_Chisq_v2<100&&Tag_Mass_v1<1.12&&Tag_Mass_v1>1.111&&Tag_dlOdle>2&&EMiss_v1<0.05&&EMiss_v1>-0.05&&Tag_RecoilMass_v1<1.130&&Tag_RecoilMass_v1>1.102
+}
+
+#only for neutral mother particle, it is little useful for non-neu mother particle, eg. not use to D0D0bar
+% Process charge conjugate objects together (Two options: Y and N. Default: N)
+{
+ N
+}
+
+% Maximum number of entries to be processed
+{
+
+}
+
+#----------------------------------------------------Component analysis
+
+# iDcyTr
+% Component analysis --- decay trees
+{
+  Y 20
+}
+
+# iDcyIFSts
+% Component analysis --- decay initial-final states
+{
+  #Y 30
+}
+
+# iCascDcyBrP_name_0 #useful for DD analysis
+% Component analysis --- cascade decay branches of particles
+#4th par: depth
+{
+  #D0         D0        30     100
+  #anti-D0    antiD0   30      100
+}
+
+# iDcyFStP_name_0
+% Component analysis --- decay final states of particles
+{
+  #D0         D0        30      
+  #anti-D0    antiD0   30      
+}
+
+# iDcyBrIRADcyBr_name_0 # can use to idetify signal # !=-1 means have this process #but maybe have another intermediate-resonance
+% Component analysis --- intermediate-resonance-allowed decay branches
+{
+  #D0 --> pi+ pi- pi0 K_S0        &       sig1        &       30
+  #anti-D0 --> pi+ pi- pi0 K_S0         &       sig2        &       30
+}
+
+# iDcyBrIncDcyBr_name_0 # can use to identify signal # !=-1 means have this process
+% Component analysis --- inclusive decay branches
+{
+  #anti-D0 --> K_S0       &       D2Dsp           &   30
+  #D0 --> K_S0           &       B2Ks            &   30
+}
+
+# iDcyBrP_name_0
+% Component analysis --- decay branches of particles
+#depth=1,no 4th par
+{
+  #D0         D0       30
+  #anti-D0    antiD0   30
+}
+
+# iProdBrP_name_0
+% Component analysis --- production branches of particles
+{
+ # K_L0 KL 30 
+}
+
+#-----------------------------------------------------Signal identification
+#use Signal identification, itopo can be sort to 0,1,2..., non-signal -1
+#only Decay trees and initial-final states have itopo
+
+# iSigDcyTr
+% Signal identification --- decay trees
+{
+ #0 & Jpsi --> K*0 pi0 & -1 & sig1 
+ #1 & K*0 --> K+ pi- & 0
+
+ #0 & Jpsi --> K*+ pi- & -1 & sig2
+ #1 & K*+ --> K+ pi0 & 0
+}
+
+# iSigDcyIFSts
+% Signal identification --- decay initial-final states
+{
+ #J/psi --> K+ pi- & sig1
+}
+
+#-----------------------------------------------------ignore or retain
+
+% Ignore the decay of the following particles
+{
+
+}
+
+% Ignore the decay of the daughters of the following particles
+{
+
+}
+
+% Retain the decay of pi0 to gamma gamma (Two options: Y and N. Default: N)
+{
+
+}
+
+# useful for DTag analysis
+% Ignore the following final decay branches
+{
+ #eta --> gamma gamma
+ #Ks --> pi+ pi-
+ #D0 --> K- pi+
+ #anti-D0 --> K+ pi-
+ #D0 --> K- pi+ pi0
+ #anti-D0 --> K+ pi- pi0
+ #D0 --> K- pi+ pi+ pi-
+ #anti-D0 --> K+ pi- pi+ pi-
+}
+
+% Ignore ISR photons (Three options: Ys, Yg and N. Default: N)
+{
+
+}
+
+% Ignore FSR photons (Three options: Ys, Yg and N. Default: N)
+{
+ Ys
+}
+
+#------------------------------------------------output
+
+% Complete horizontal and vertical lines in output pdf files (Two options: Y and N. Default: N)
+{
+ 
+}
